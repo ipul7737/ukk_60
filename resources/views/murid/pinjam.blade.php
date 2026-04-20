@@ -6,8 +6,8 @@
     {{-- Judul --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0">Pinjam Buku</h3>
-        <a href="{{ route('murid.dashboard') }}" class="btn btn-secondary btn-sm">
-            ← Kembali
+        <a href="{{ route('murid.dashboard') }}" class="btn btn-danger btn-sm">
+          <i class="bi bi-arrow-left-square-fill">  kembali</i>
         </a>
     </div>
 
@@ -41,7 +41,6 @@
                                 <th>No</th>
                                 <th>Judul Buku</th>
                                 <th>Penulis</th>
-                                <th>Kategori</th>
                                 <th>Stok</th>
                                 <th class="text-center">Aksi</th>
                             </tr>
@@ -52,7 +51,6 @@
                                     <td>{{ $index + 1 }}</td>
                                     <td class="fw-semibold">{{ $book->judul }}</td>
                                     <td>{{ $book->penulis ?? '-' }}</td>
-                                    <td>{{ $book->kategori ?? '-' }}</td>
                                     <td>
                                         @if($book->stok > 0)
                                             <span class="badge bg-success">Tersedia ({{ $book->stok }})</span>

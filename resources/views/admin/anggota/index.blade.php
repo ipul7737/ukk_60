@@ -17,7 +17,6 @@ table {
 
 <h2 class="mb-4">Data Anggota</h2>
 <div class="d-flex justify-content-between mb-3">
-    <a href="{{ route('anggota.create') }}" class="btn btn-primary">Tambah Anggota</a>
     <form method="GET" action="{{ route('anggota.index') }}" style="width:300px;">
         <div class="input-group"><input type="text" name="search" class="form-control" placeholder="Cari NISN..,Nama..,Email.." value="{{ request('search') }}">
             <button class="btn btn-primary">Cari</button>

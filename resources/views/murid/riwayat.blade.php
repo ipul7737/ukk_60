@@ -6,8 +6,8 @@
     {{-- Judul --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0">Riwayat Peminjaman</h3>
-        <a href="{{ route('murid.dashboard') }}" class="btn btn-secondary btn-sm">
-            ← Kembali
+        <a href="{{ route('murid.dashboard') }}" class="btn btn-danger btn-sm">
+            <i class="bi bi-arrow-left-square-fill">  kembali</i>
         </a>
     </div>
 
@@ -43,6 +43,7 @@
                                 <th>Penulis</th>
                                 <th>Tanggal Pinjam</th>
                                 <th>Tanggal Kembali</th>
+                                <th>Tenggat waktu</th>
                                 <th>Denda</th>
                                 <th>Status</th>
                             </tr>
@@ -61,14 +62,18 @@
                                             <span class="text-muted">Belum dikembalikan</span>
                                         @endif
                                     </td>
+                                    <td>{{ \Carbon\Carbon::parse($loan->due_date)->format('d M Y') }}</td>
                                     <td>
-                                        @if($loan->denda > 0)
-                                            <span class="text-danger fw-semibold">
-                                                Rp {{ number_format($loan->denda, 0, ',', '.') }}
-                                            </span>
-                                        @else
-                                            <span class="text-success">Tidak ada</span>
-                                        @endif
+                                        @php
+                                                $denda= 0;
+                                                if(!$loan->tanggal_kembali && $loan->due_date && now()->greaterThan($loan->due_date)){
+                                                    $days = now()->diffInDays($loan->due_date);
+                                                    $denda = $days * 1000;
+                                                    }
+                                                    @endphp
+                                        <span class="text-danger fw-semibold">
+                                            Rp {{ number_format($denda) }}
+                                        </span>
                                     </td>
                                     <td>
                                         @if($loan->status == 'kembali')

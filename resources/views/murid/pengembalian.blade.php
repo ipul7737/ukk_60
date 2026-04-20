@@ -6,8 +6,8 @@
     {{-- Judul --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold mb-0">Pengembalian Buku</h3>
-        <a href="{{ route('murid.dashboard') }}" class="btn btn-secondary btn-sm">
-            ← Kembali
+        <a href="{{ route('murid.dashboard') }}" class="btn btn-danger btn-sm">
+            <i class="bi bi-arrow-left-square-fill">  kembali</i>
         </a>
     </div>
 
@@ -71,7 +71,7 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <form action="{{ route('murid.kembalikan', $loan->id) }}" method="POST" onsubmit="return confirm('Yakin mau kembalikan buku ini?')">
+                                        <form action="{{ route('murid.kembalikan', $loan->Tanggal_Kembali) }}" method="POST" onsubmit="return confirm('Yakin mau kembalikan buku ini?')">
                                             @csrf
                                             <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">
                                                 Kembalikan

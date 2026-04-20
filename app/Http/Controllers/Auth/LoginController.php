@@ -10,17 +10,13 @@ use App\Models\User;
 
 class LoginController extends Controller
 {
-    // =========================
-    // HALAMAN LOGIN
-    // =========================
+    //halog
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // =========================
-    // PROSES LOGIN
-    // =========================
+    //prolog
     public function login(Request $request)
     {
         $request->validate([
@@ -49,9 +45,7 @@ class LoginController extends Controller
         return back()->with('error', 'NISN atau Password salah!');
     }
 
-    // =========================
-    // LOGOUT
-    // =========================
+    //logout
     public function logout(Request $request)
     {
         Auth::logout();
@@ -62,17 +56,13 @@ class LoginController extends Controller
         return redirect()->route('login')->with('success', 'Berhasil logout!');
     }
 
-    // =========================
-    // HALAMAN REGISTER
-    // =========================
+    //halreg
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    // =========================
-    // PROSES REGISTER
-    // =========================
+//ini buat prolog
     public function register(Request $request)
     {
         $request->validate([
@@ -90,10 +80,10 @@ class LoginController extends Controller
             'role' => 'murid', // default register = murid
         ]);
 
-        // AUTO LOGIN SETELAH REGISTER
+        // lgsg login abis buat akun
         Auth::login($user);
 
-        // REDIRECT SESUAI ROLE
+        // dashbord sesuai role
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Registrasi berhasil, selamat datang Admin!');
@@ -103,17 +93,13 @@ class LoginController extends Controller
             ->with('success', 'Registrasi berhasil, selamat datang!');
     }
 
-    // =========================
-    // HALAMAN GANTI PASSWORD
-    // =========================
+    //ganti pw
     public function showChangePassword()
     {
         return view('auth.change-password');
     }
 
-    // =========================
-    // PROSES GANTI PASSWORD
-    // =========================
+    //proses ganti pw
     public function changePassword(Request $request)
     {
         $request->validate([
