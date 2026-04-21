@@ -71,7 +71,7 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <form action="{{ route('murid.kembalikan', $loan->due_date) }}" method="POST" onsubmit="return confirm('Yakin mau kembalikan buku ini?')">
+                                        <form action="{{ route('murid.kembalikan', $loan->id) }}" method="POST" onsubmit="return confirm('Yakin mau kembalikan buku ini?')">
                                             @csrf
                                             <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">
                                                 Kembalikan

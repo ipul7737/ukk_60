@@ -31,7 +31,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Stok</label>
-                    <input type="number" name="stok" class="form-control" value="{{ $book->stok }}" required>
+                    <input type="number" name="stok" class="form-control" min="0" value="{{ $book->stok }}" required>
                 </div>
 
                 <button class="btn btn-success">

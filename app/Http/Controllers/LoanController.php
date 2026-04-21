@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Auth;
 class LoanController extends Controller
 {
 
-    // minjem
+    // PINJAM BUKU
     public function store(Book $book)
     {
-        // stok cek
+        // cek stok
         if ($book->stok <= 0) {
             return back()->with('error', 'Buku tidak tersedia');
         }
@@ -34,7 +34,7 @@ class LoanController extends Controller
     }
 
 
-    // halaman minjem admin
+    // HALAMAN PEMINJAMAN ADMIN
     public function index(Request $request)
     {
         $search = $request->search;
@@ -55,7 +55,7 @@ class LoanController extends Controller
     }
 
 
-    // balikin buku admin
+    // PENGEMBALIAN BUKU (ADMIN)
     public function kembalikan($id)
     {
         $loan = Loan::findOrFail($id);
@@ -82,7 +82,7 @@ class LoanController extends Controller
     }
 
 
-    // minjem murid
+    // PEMINJAMAN SAYA (MURID)
     public function myLoans()
     {
         $loans = Loan::with('book')
@@ -93,7 +93,7 @@ class LoanController extends Controller
     }
 
 
-    // riwayat pengembalian admin
+    // RIWAYAT PENGEMBALIAN (ADMIN)
     public function riwayat()
     {
         $loans = Loan::with(['user', 'book'])
@@ -105,7 +105,7 @@ class LoanController extends Controller
     }
 
 
-    // buku yg lagi dipinjem murid
+    // HALAMAN PENGEMBALIAN (MURID) - buku yang sedang dipinjam
     public function pengembalian()
     {
         $loans = Loan::with('book')
@@ -117,11 +117,12 @@ class LoanController extends Controller
     }
 
 
-    // kembalikan buku pro
+    // PROSES KEMBALIKAN BUKU (MURID)
     public function kembalikanMurid($id)
     {
         $loan = Loan::findOrFail($id);
 
+        // Pastikan loan milik user yang login
         if ($loan->user_id !== Auth::id()) {
             return back()->with('error', 'Akses ditolak');
         }
@@ -149,7 +150,7 @@ class LoanController extends Controller
     }
 
 
-    // riwayat minjem m
+    // RIWAYAT PEMINJAMAN (MURID)
     public function riwayatMurid()
     {
         $loans = Loan::with('book')

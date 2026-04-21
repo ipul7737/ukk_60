@@ -56,7 +56,7 @@ table {
                             @if($book->stok > 0)
                             <span class="badge bg-success">Tersedia</span>
                             @else
-                            <span class="badge bg-danger">Dipinjam</span>
+                            <span class="badge bg-danger">Habis</span>
                             @endif
                         </td>
                         <td>
